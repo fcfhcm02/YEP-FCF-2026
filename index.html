@@ -20,7 +20,6 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .vien{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.vien:hover{background:#ffffff22}
 :focus-visible{outline:3px solid var(--chanh);outline-offset:3px}
 .kem :focus-visible{outline-color:var(--do)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -237,11 +236,11 @@ footer .nut{margin-top:18px}
 
 <script>
 {
-const $=i=>document.getElementById(i),it=matchMedia('(prefers-reduced-motion:reduce)');
+const $=i=>document.getElementById(i);
 const hoa=(cha,n)=>{for(let i=0;i<n;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#hoa');s.append(u);s.setAttribute('class','roi');s.setAttribute('aria-hidden','true');const c=12+Math.random()*16;s.style.cssText=`left:${Math.random()*100}%;width:${c}px;height:${c}px;animation-duration:${9+Math.random()*9}s;animation-delay:${-Math.random()*16}s;fill:${i%2?'#ffc933':'#ffb3bf'}`;cha.append(s)}};
-if(!it.matches)hoa($('dau'),16);
+hoa($('dau'),16);
 
-const no=(x,y,n=26)=>{if(it.matches)return;for(let i=0;i<n;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.innerHTML='<use href="#hoa"/>';s.setAttribute('aria-hidden','true');s.style.cssText=`position:fixed;z-index:50;left:${x-13}px;top:${y-13}px;width:26px;height:26px;pointer-events:none;fill:${i%2?'#ffc933':'#ffb3bf'}`;document.body.append(s);const a=Math.random()*6.28,r=90+Math.random()*190;s.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r-60}px) rotate(${r}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*r*1.15}px,${Math.sin(a)*r+150}px) rotate(${r*2}deg)`,opacity:0}],{duration:1300+Math.random()*600,easing:'ease-out'}).onfinish=()=>s.remove()}};
+const no=(x,y,n=26)=>{for(let i=0;i<n;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.innerHTML='<use href="#hoa"/>';s.setAttribute('aria-hidden','true');s.style.cssText=`position:fixed;z-index:50;left:${x-13}px;top:${y-13}px;width:26px;height:26px;pointer-events:none;fill:${i%2?'#ffc933':'#ffb3bf'}`;document.body.append(s);const a=Math.random()*6.28,r=90+Math.random()*190;s.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r-60}px) rotate(${r}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*r*1.15}px,${Math.sin(a)*r+150}px) rotate(${r*2}deg)`,opacity:0}],{duration:1300+Math.random()*600,easing:'ease-out'}).onfinish=()=>s.remove()}};
 
 $('mothiep').onclick=e=>{const mo=$('san').classList.toggle('mo');e.currentTarget.setAttribute('aria-expanded',mo);e.currentTarget.setAttribute('aria-label',mo?'Đóng thiệp mời':'Mở thiệp mời');if(mo){const b=e.currentTarget.getBoundingClientRect();no(b.left+b.width/2,b.top+b.height*.4)}};
 $('bay').onclick=e=>{const b=e.currentTarget;b.classList.remove('dap');void b.offsetWidth;b.classList.add('dap')};
@@ -258,7 +257,7 @@ const xin=()=>{cho=cho||requestAnimationFrame(lan)};
 addEventListener('scroll',xin,{passive:true});addEventListener('resize',xin);
 ds.forEach(x=>x.addEventListener('toggle',()=>{nut();xin()}));lan();
 
-const ch=$('chong');if(!it.matches&&'IntersectionObserver' in window){ch.classList.add('cho-roi');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ch.classList.remove('cho-roi');o.disconnect()}},{threshold:.6}).observe(ch)}
+const ch=$('chong');if('IntersectionObserver' in window){ch.classList.add('cho-roi');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ch.classList.remove('cho-roi');o.disconnect()}},{threshold:.6}).observe(ch)}
 
 const mon=[...document.querySelectorAll('#mang input')];
 try{const l=JSON.parse(localStorage.getItem('yep-mang')||'[]');mon.forEach(x=>x.checked=l.includes(x.id))}catch{}
